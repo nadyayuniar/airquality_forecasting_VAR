@@ -1,0 +1,47 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* Simulated stand-in for the air-quality workbook (CO, PM10, NO2); the
+4             original PROC IMPORT of the xlsx file is replaced by this DATA step. */
+5          data datav;
+6            call streaminit(42);
+7            do t=1 to 100;
+8              CO = 1 + 0.5*sin(t/6) + rand('normal',0,0.2);
+9              PM10 = 40 + 8*cos(t/5) + rand('normal',0,3);
+10             NO2 = 20 + 4*sin(t/4) + rand('normal',0,2);
+11             output;
+12           end;
+13           drop t;
+14         run;
+
+NOTE: The data set WORK.DATAV has 100 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+15
+16         proc varmax data=datav;
+17         model CO PM10 NO2 / p=1
+18         lagmax=60 noint minic=(p=60) method=ls
+19         print=(corry parcoef pcorr pcancorr roots diagnose);
+20         output lead=1488 out=resi;
+21         run;
+NOTE: The data set WORK.RESI has 1588 observations and 18 variables.
+NOTE: PROCEDURE VARMAX used (Total process time):
+      real time           0.06 seconds
+      cpu time            0.08 seconds
+      
+
+22         proc export data=resi
+23         	outfile='./resid_before.xlsx'
+24         	dbms=xlsx replace;
+25         run;
+NOTE: The export data set has 100 observations and 18 variables.
+NOTE: "./resid_before.xlsx" file was successfully created.
+NOTE: PROCEDURE EXPORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+

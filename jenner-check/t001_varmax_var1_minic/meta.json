@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_varmax_var1_minic",
+  "source_file": "VAR before restricted.sas",
+  "source_blob_sha": "e48540adcef6324f416b136b31dfb92b18dc97a7",
+  "source_commit": "5e2f3b5007b9be244423e039d118e232175f9def",
+  "notes": "PROC VARMAX VAR(1) on CO, PM10, NO2 with MINIC and 1488-step forecast, statements unchanged; the xlsx PROC IMPORT is replaced by a simulated 100-row DATA step and the export path is made relative."
+}
